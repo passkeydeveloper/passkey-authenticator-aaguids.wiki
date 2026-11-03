@@ -1,6 +1,6 @@
 # Fallback from FIDO's Metadata Service
 
-The FIDO Convenience Metadata Service (C-MDS) is now the authoritative source for passkey provider names and icons. This [community GitHub list](https://raw.githubusercontent.com/passkeydeveloper/passkey-authenticator-aaguids/refs/heads/main/combined_aaguid.json) is deprecated and will no longer receive updates.
+The FIDO Convenience Metadata Service (C-MDS) is now the authoritative source for credential manager names and icons for passkeys. This [community GitHub list](https://raw.githubusercontent.com/passkeydeveloper/passkey-authenticator-aaguids/refs/heads/main/combined_aaguid.json) is deprecated and will no longer receive updates.
 
 There may be a period of time where entries from this GitHub-based list do not yet appear in C-MDS. Relying parties (RPs) can use the steps below to avoid regressions in their passkey management UI during the transition.
 
