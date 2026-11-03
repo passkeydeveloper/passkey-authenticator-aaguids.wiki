@@ -26,7 +26,7 @@ If an AAGUID appears in both sources, C-MDS takes precedence.
 - Periodically refresh this metadata as desired, but no more frequently than once every 24 hours.
   - On refresh, pass the serial number (`no`) of your cached copy, either as a query parameter (`GET /?localCopySerial=<no>`) or in the `If-None-Match` header. The server returns `304 Not Modified` if no newer BLOB is available. If both are sent, only `localCopySerial` is used.
   - The server always returns the current serial number in the `ETag` header.
-- Don't fetch on every page load. The server returns an error if you request too often.
+- Don't fetch on every page load. The server returns `429 Too Many Requests` if you request too often.
 - Take one final snapshot of this GitHub list and store it alongside your C-MDS copy. Don't depend on this repository staying available or unchanged.
 
 ### Store the AAGUID, resolve at display time
