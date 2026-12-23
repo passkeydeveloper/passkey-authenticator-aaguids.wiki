@@ -14,6 +14,7 @@ There may be a period of time where entries from this GitHub-based list do not y
    > **Note:** Traditional authenticators, such as security keys, may not have `providerLogoLight` and `providerLogoDark` populated, so `icon` and `iconDark` are what you'll get for those. Some entries only include `icon`, so use it for both modes if `iconDark` is missing. Software credential managers, on the other hand, often only populate the provider logos.
 
 2. **If not found, check your last local copy of the community GitHub list.** Use the `name`, `icon_light`, and `icon_dark` values from that entry.
+
 3. **If still not found, show "Other location (name unknown)"** with a generic passkey icon.
 
 If an AAGUID appears in both sources, C-MDS takes precedence.
@@ -47,6 +48,13 @@ If an AAGUID appears in both sources, C-MDS takes precedence.
 
 - Names and icons from C-MDS and this list are for display only. For attestation, certification status, or authenticator policy, use the full [FIDO Metadata Service (MDS)](https://fidoalliance.org/metadata/).
 
+### The final versions
+
+The final populated version of the two JSON files are:
+
+- `aaguid.json` (Credential managers only): https://github.com/passkeydeveloper/passkey-authenticator-aaguids/blob/22c5ac904d55fcc865192805042591748ba3a62c/aaguid.json
+- `aaguid_combined.json` (CM + FIDO MDS data snapshot): https://github.com/passkeydeveloper/passkey-authenticator-aaguids/blob/d6ec190a6127abfeeb51862755f4aefbc117c616/combined_aaguid.json
+
 ## Example (pseudocode)
 
 ```js
@@ -68,6 +76,22 @@ function getPasskeyDisplayInfo(aaguid):
             iconDark:  entry.icon_dark
         }
     return GENERIC  # "Other credential manager (name unknown)" + generic icon
+```
+
+### Sample agent instructions
+
+(snippet from a full passkey RP implementation agent instruction [found here](https://gist.github.com/timcappalli/929df26ebfd1bb2855646cc8da04d031))
+
+```text
+Follow these unless told otherwise.
+
+<snip />
+
+## Credential manager name and icon
+Resolve from the stored AAGUID at display time, in this order:
+1. FIDO C-MDS (https://c-mds.fidoalliance.org/)
+2. Legacy list: https://raw.githubusercontent.com/passkeydeveloper/passkey-authenticator-aaguids/22c5ac904d55fcc865192805042591748ba3a62c/aaguid.json
+3. "Passkey location unknown" with a generic passkey icon
 ```
 
 ## Additional considerations
